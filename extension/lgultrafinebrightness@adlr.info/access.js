@@ -16,11 +16,16 @@ Gio._promisify(Gio.Subprocess.prototype, 'communicate_utf8_async');
 
 export const RULE_NAME = '70-lg-ultrafine-brightness.rules';
 export const RULE_PATH = `/etc/udev/rules.d/${RULE_NAME}`;
+// Where an OS image or package installs it. A file of the same name in /etc
+// takes precedence.
+export const SYSTEM_RULE_PATH = `/usr/lib/udev/rules.d/${RULE_NAME}`;
 
 export const Status = {
     NOT_INSTALLED: 'not-installed',
     INSTALLED: 'installed',
     OUTDATED: 'outdated',
+    // Shipped by the OS in /usr/lib; nothing to manage here.
+    SYSTEM: 'system',
 };
 
 function readFile(path) {
@@ -34,8 +39,10 @@ function readFile(path) {
 
 export function getStatus(extensionPath) {
     const installed = readFile(RULE_PATH);
-    if (installed === null)
-        return Status.NOT_INSTALLED;
+    if (installed === null) {
+        return readFile(SYSTEM_RULE_PATH) === null
+            ? Status.NOT_INSTALLED : Status.SYSTEM;
+    }
     const shipped = readFile(GLib.build_filenamev([extensionPath, RULE_NAME]));
     return installed === shipped ? Status.INSTALLED : Status.OUTDATED;
 }

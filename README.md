@@ -30,6 +30,10 @@ Log out and back in (Wayland only picks up new extensions at login), enable
 the extension, then open its settings and click **Grant Access**. That installs
 a udev rule and asks for an admin password once.
 
+An OS image or package can instead ship the rule as
+`/usr/lib/udev/rules.d/70-lg-ultrafine-brightness.rules`. The settings page
+detects that and doesn't offer to install it.
+
 Or install the rule by hand:
 
 ```

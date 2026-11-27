@@ -109,7 +109,10 @@ export default class UltrafinePreferences extends ExtensionPreferences {
     }
 
     async _refresh() {
-        switch (Access.getStatus(this.path)) {
+        const status = Access.getStatus(this.path);
+        this._installButton.visible = status !== Status.SYSTEM;
+        this._uninstallButton.visible = status !== Status.SYSTEM;
+        switch (status) {
         case Status.NOT_INSTALLED:
             this._ruleRow.subtitle = 'Not installed';
             this._installButton.label = 'Grant Access';
@@ -119,6 +122,9 @@ export default class UltrafinePreferences extends ExtensionPreferences {
             this._ruleRow.subtitle = 'Installed';
             this._installButton.label = 'Reinstall';
             this._uninstallButton.sensitive = true;
+            break;
+        case Status.SYSTEM:
+            this._ruleRow.subtitle = `Installed by the system (${Access.SYSTEM_RULE_PATH})`;
             break;
         case Status.OUTDATED:
             this._ruleRow.subtitle = 'Differs from this version of the extension';
