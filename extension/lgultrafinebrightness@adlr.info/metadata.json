@@ -1,0 +1,8 @@
+{
+  "name": "LG UltraFine Brightness",
+  "description": "Brightness keys control an LG UltraFine display when there is no built-in display on, or always with Ctrl held. Shows the usual brightness OSD.",
+  "uuid": "lgultrafinebrightness@adlr.info",
+  "shell-version": ["50", "51"],
+  "session-modes": ["user", "unlock-dialog"],
+  "version": 1
+}

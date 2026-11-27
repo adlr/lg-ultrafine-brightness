@@ -1,0 +1,6 @@
+# Let the user logged in at the seat open the HID interfaces of LG UltraFine
+# displays, so the LG UltraFine Brightness GNOME extension can set the
+# backlight without root. Installed by the extension's settings page.
+#
+# 043e:9a40  LG UltraFine 5K (27MD5KL), "USB Controls"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="043e", ATTRS{idProduct}=="9a40", TAG+="uaccess"
